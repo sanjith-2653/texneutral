@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texneutral</title>
+  <link rel="icon" href="texneutral logo.png" type="image/icon type">
+  <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+  <div id="header">
+    <div class="container">
+      <nav>
+        <img src="bg3.png" width="25px" height="50px" class="logo">
+        <ul id="sidemenu">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#styles">Styles & Shades</a></li>
+          <li><a href="#services">Our Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-text">
+        <h1>Welcome to <span>Texneutral</span></h1>
+        <div class="voltage-button">
+          <a href="#about">
+            <button>Explore Us</button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Us Section -->
+  <div id="about">
+    <div class="container">
+      <div class="row">
+        <div class="about-col-1">
+          <img src="texneutral logo.png" width="200px" height="250px">
+        </div>
+        <div class="about-col-2">
+          <h1 class="sub-title">About Us</h1>
+          <p class="aboutp">
+            TEXNEUTRAL creates high-quality, versatile clothing 
+            with a clean and modern touch. Our polos, tees, and custom apparel are crafted 
+            with care, ensuring comfort, durability, and style. With a wide range of fabrics and colors, 
+            we make it easy to look sharp—whether for work, casual wear, or your own brand.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Styles & Shades Section (7 pictures) -->
+  <div id="styles">
+    <div class="container">
+      <h1 class="sub-title">Styles & Shades</h1>
+      <div class="image-grid">
+        <div class="image-card"><img src="s1.png" alt="Style 1" class="work-image"><h3>Style 1</h3></div>
+        <div class="image-card"><img src="s2.png" alt="Style 2" class="work-image"><h3>Style 2</h3></div>
+        <div class="image-card"><img src="s3.png" alt="Style 3" class="work-image"><h3>Style 3</h3></div>
+        <div class="image-card"><img src="s4.png" alt="Style 4" class="work-image"><h3>Style 4</h3></div>
+        <div class="image-card"><img src="s5.png" alt="Style 5" class="work-image"><h3>Style 5</h3></div>
+        <div class="image-card"><img src="s6.png" alt="Style 6" class="work-image"><h3>Style 6</h3></div>
+        <div class="image-card"><img src="s7.png" alt="Style 7" class="work-image"><h3>Style 7</h3></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Works Section -->
+  <div id="services">
+    <div class="container">
+      <h1 class="sub-title">Our Works</h1>
+      <div class="image-grid">
+        <div class="image-card"><img src="p1.jpg" alt="Work 1" class="work-image"><h3>Screwing Simulation</h3></div>
+        <div class="image-card"><img src="p2.jpg" alt="Work 2" class="work-image"><h3>Project 2</h3></div>
+        <div class="image-card"><img src="p3.jpg" alt="Work 3" class="work-image"><h3>Project 3</h3></div>
+        <div class="image-card"><img src="p4.jpg" alt="Work 4" class="work-image"><h3>Project 4</h3></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <div id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="contact-left">
+          <h1 class="sub-title">Contact Us</h1>
+          <p><i class="fa-solid fa-paper-plane"></i>texneutral@gmail.com</p>
+          <p><i class="fa-solid fa-phone"></i>+91 9344381870</p>
+          <p><i class="fa-solid fa-phone"></i>+91 9600299870</p>
+          <a href="TexneutralCatalogue.pdf" download class="btn btn2">View Catalogue</a>
+        </div>
+
+        <div class="contact-right">
+          <form id="contact-form" action="https://formspree.io/f/xqadoqkr" method="POST">
+            <input type="text" name="Name" placeholder="Your Name" required>
+            <input type="email" name="Email" placeholder="Your Email" required>
+            <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn btn2">Submit</button>
+          </form>
+          <span id="form-message" style="color: green; display: none;">Message sent successfully!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <p>Copyright © 2025 Texneutral</p>
+  </div>
+
+  <script>
+    const form = document.getElementById("contact-form");
+    const message = document.getElementById("form-message");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: {
+            Accept: "application/json",
+          },
+        });
+
+        if (response.ok) {
+          message.style.display = "inline";
+          form.reset();
+          setTimeout(() => (message.style.display = "none"), 4000);
+        } else {
+          alert("Oops! Something went wrong. Please try again.");
+        }
+      } catch (error) {
+        alert("Error: " + error.message);
+      }
+    });
+  </script>
+
+</body>
+</html>
